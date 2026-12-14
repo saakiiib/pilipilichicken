@@ -1,0 +1,23 @@
+@props(['location'])
+
+<article class="card-doodle loc-card">
+    <div class="card-img-wrap">
+        @if($location->is_flagship)<span class="sticker-badge">⭐ Flagship</span>@endif
+        <img src="{{ $location->image_url ?: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80' }}" alt="{{ $location->name }}" loading="lazy">
+    </div>
+    <div class="card-body" style="display:flex;flex-direction:column;flex:1">
+        <h3>{{ $location->name }}</h3>
+        <div class="loc-meta">
+            @if($location->fullAddress())<span><i class="bi bi-geo-alt-fill"></i>{{ $location->fullAddress() }}</span>@endif
+            @if($location->phone)<span><i class="bi bi-telephone-fill"></i><a href="tel:{{ preg_replace('/\s+/', '', $location->phone) }}">{{ $location->phone }}</a></span>@endif
+        </div>
+        @if($location->featureList())
+            <div class="chip-row">
+                @foreach($location->featureList() as $feature)
+                    <span class="mini-chip">{{ $feature }}</span>
+                @endforeach
+            </div>
+        @endif
+        <a href="{{ route('frontend.location.show', $location->slug) }}" @spa class="view-link mt-auto">See this restaurant <i class="bi bi-arrow-right"></i></a>
+    </div>
+</article>
