@@ -1,88 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
-@php $company = App\Models\CompanyDetails::firstOrCreate(); @endphp
+
+@php
+    $company = App\Models\CompanyDetails::firstOrCreate();
+@endphp
+
 <head>
     <meta charset="utf-8">
+
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="language" content="English">
+
     <meta name="author" content="{{ $company->company_name ?? 'Pili Pili Chicken' }}">
+
+    <meta name="revisit-after" content="7 days">
+
     <link rel="alternate" hreflang="en-GB" href="{{ url()->current() }}">
+
     <link rel="canonical" href="{{ url()->current() }}">
+
     {!! SEOMeta::generate() !!}
     {!! OpenGraph::generate() !!}
     {!! Twitter::generate() !!}
+
     <script type="application/ld+json">
-    {
-        "@@context": "https://schema.org",
-        "@type": "Restaurant",
-        "name": "{{ $company->company_name ?? 'Pili Pili Chicken' }}",
-        "image": "{{ $company->company_logo ? asset('uploads/company/' . $company->company_logo) : asset('favicon.svg') }}",
-        "description": "{{ $company->meta_description ?? 'Flame-grilled peri-peri chicken, burgers, wings and good times.' }}",
-        "url": "{{ url('/') }}",
-        "telephone": "{{ $company->phone1 ?? '' }}",
-        "email": "{{ $company->email1 ?? '' }}",
-        "priceRange": "{{ $company->currency ?? '£' }}£",
-        "servesCuisine": ["Chicken", "Peri-Peri", "Fast Food"],
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "{{ $company->address1 ?? '' }}",
-            "addressLocality": "{{ $company->address2 ?? '' }}",
-            "postalCode": "",
-            "addressCountry": "GB"
+        {
+            "@@context": "https://schema.org",
+            "@type": "FastFoodRestaurant",
+            "name": "{{ $company->company_name ?? config('app.name') }}",
+            "image": "{{ $company->company_logo ? asset('uploads/company/' . $company->company_logo) : asset('favicon.svg') }}",
+            "description": "{{ $company->meta_description ?? 'Flame-grilled peri-peri chicken, burgers, wings and good times.' }}",
+            "servesCuisine": ["Chicken", "Peri-Peri", "Fast Food"],
+            "priceRange": "{{ $company->currency ?? '£' }}",
+            "url": "{{ url('/') }}",
+            "telephone": "{{ $company->phone1 ?? '' }}",
+            "email": "{{ $company->email1 ?? '' }}",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "{{ $company->address1 ?? '' }}",
+                "addressLocality": "{{ $company->city ?? '' }}",
+                "postalCode": "{{ $company->postcode ?? '' }}",
+                "addressCountry": "GB"
+            }
         }
-    }
     </script>
+
     @yield('ld-json')
-    @if ($company->google_site_verification)
+
+    @if (!empty($company->google_site_verification))
         <meta name="google-site-verification" content="{{ $company->google_site_verification }}">
     @endif
-    @if ($company->google_analytics)
+
+    @if (!empty($company->google_analytics))
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ $company->google_analytics }}"></script>
         <script>
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
+
+            function gtag() {
+                dataLayer.push(arguments);
+            }
             gtag('js', new Date());
             gtag('config', '{{ $company->google_analytics }}');
         </script>
     @endif
-    @if ($company->google_tag_manager)
+
+    @if (!empty($company->google_tag_manager))
         <script>
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ $company->google_tag_manager }}');
+            (function(w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({
+                    'gtm.start': new Date().getTime(),
+                    event: 'gtm.js'
+                });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l == 'dataLayer' ? '' : '&l=' + l;
+                j.async = true;
+                j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', '{{ $company->google_tag_manager }}');
         </script>
     @endif
-    @if ($company->facebook_pixel_id)
+
+    @if (!empty($company->facebook_pixel_id))
         <script>
-            !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';t=b.createElement(e);s=b.getElementsByTagName(e)[0];s.async=!0;s.src=v;if(s.parentNode.insertBefore(s,t))return;}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init','{{ $company->facebook_pixel_id }}');fbq('track','PageView');
+            ! function(f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function() {
+                    n.callMethod ?
+                        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                };
+                if (!f._fbq) f._fbq = n;
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s)
+            }(window,
+                document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '{{ $company->facebook_pixel_id }}');
+            fbq('track', 'PageView');
         </script>
     @endif
-    <link rel="icon" type="image/svg+xml" href="{{ $company->fav_icon ? asset('uploads/company/' . $company->fav_icon) : asset('favicon.svg') }}">
+
+    @if (!empty($company->fav_icon))
+        <link rel="icon" href="{{ asset('uploads/company/' . $company->fav_icon) }}" sizes="48x48" type="image/svg+xml">
+    @else
+        <link rel="icon" href="{{ asset('favicon.svg') }}" sizes="48x48" type="image/svg+xml">
+    @endif
+
+    @if (file_exists(public_path('.well-known/ard.json')))
+        <link rel="ard" href="{{ asset('.well-known/ard.json') }}">
+    @endif
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="{{ asset('resources/frontend/css/pilipili.css') }}" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ asset('resources/frontend/css/pilipili.css') }}?v={{ filemtime(public_path('resources/frontend/css/pilipili.css')) }}">
+
     @yield('style')
+    @yield('head')
+
 </head>
+
 <body>
+
     @include('frontend.header')
+
     <div id="flash-msg"></div>
+
     <main @spaContent>
+
         @yield('content')
+
     </main>
+
     @include('frontend.footer')
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ asset('resources/frontend/js/app.js') }}"></script>
-    <script src="{{ asset('resources/frontend/js/pilipili.js') }}"></script>
+
+    <script src="{{ asset('resources/frontend/js/app.js') }}?v={{ filemtime(public_path('resources/frontend/js/app.js')) }}"></script>
+
+    <script src="{{ asset('resources/frontend/js/pilipili.js') }}?v={{ filemtime(public_path('resources/frontend/js/pilipili.js')) }}"></script>
+
     @spaEngine
+
     @yield('script')
-    @if(session('success'))
-        <script>document.addEventListener('DOMContentLoaded',function(){ if(window.showSuccess) showSuccess(@json(session('success'))); });</script>
+
+    @if (session('success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                if (window.showSuccess) showSuccess(@json(session('success')));
+            });
+        </script>
     @endif
-    @if(session('error'))
-        <script>document.addEventListener('DOMContentLoaded',function(){ if(window.showError) showError(@json(session('error'))); });</script>
+
+    @if (session('error'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                if (window.showError) showError(@json(session('error')));
+            });
+        </script>
     @endif
+
 </body>
+
 </html>
