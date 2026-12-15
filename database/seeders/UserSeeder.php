@@ -14,13 +14,17 @@ class UserSeeder extends Seeder
    */
   public function run(): void
   {
-    User::create([
-      'name' => 'Admin',
-      'email' => 'admin@gmail.com',
-      'password' => Hash::make('123456'),
-      'user_type' => 1,
-      'status' => 1,
-    ]);
+    // firstOrCreate: safe to re-run on live — if admin already exists it is
+    // left untouched (password is NOT reset), no duplicate-email error.
+    User::firstOrCreate(
+      ['email' => 'admin@gmail.com'],
+      [
+        'name' => 'Admin',
+        'password' => Hash::make('123456'),
+        'user_type' => 1,
+        'status' => 1,
+      ]
+    );
 
     // User::create([
     //   'name' => 'User',
