@@ -118,22 +118,17 @@
         <link rel="ard" href="{{ asset('.well-known/ard.json') }}">
     @endif
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {{-- Performance (PageSpeed): fonts are SELF-HOSTED (same-origin,
+         no Google Fonts request chain) and preloaded so the hero H1
+         paints with the right fonts immediately. This also fixes the
+         CLS from late font swaps pushing .hero-mini-stats down. --}}
+    <link rel="preload" href="{{ asset('resources/frontend/fonts/1Ptgg87LROyAm3Kz-C8.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('resources/frontend/fonts/Wnz6HAc5bAfYB2Q7ZjYY.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('resources/frontend/fonts/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJ3xzA.woff2') }}" as="font" type="font/woff2" crossorigin>
 
-    {{-- Performance (PageSpeed): preload the actual font files so text
-         (incl. the hero H1, the mobile LCP element) paints with the
-         right fonts early instead of after the CSS chain finishes. --}}
-    <link rel="preload" href="https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/caveat/v23/Wnz6HAc5bAfYB2Q7ZjYY.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/nunitosans/v19/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJ3xzA.woff2" as="font" type="font/woff2" crossorigin>
-
-    {{-- Performance (PageSpeed): Google Fonts, Bootstrap CSS and
-         Bootstrap Icons are loaded without render-blocking (preload +
-         onload swap). pilipili.css below stays blocking because it
-         carries the above-the-fold design/layout. --}}
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet"></noscript>
+    {{-- Performance (PageSpeed): Bootstrap CSS is loaded without
+         render-blocking (preload + onload swap). pilipili.css below
+         is inlined and carries the above-the-fold design/layout. --}}
 
     <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"></noscript>
@@ -149,6 +144,7 @@
     @php
         $piliCss = file_get_contents(public_path('resources/frontend/css/pilipili.css'));
         $piliCss = str_replace('../img/', asset('resources/frontend/img') . '/', $piliCss);
+        $piliCss = str_replace('../fonts/', asset('resources/frontend/fonts') . '/', $piliCss);
     @endphp
     <style>{!! $piliCss !!}</style>
 

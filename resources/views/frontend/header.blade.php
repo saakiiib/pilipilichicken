@@ -3,7 +3,7 @@
     <div class="container-x">
         <a href="{{ route('frontend.home') }}" @spa class="logo-wrap" aria-label="Pili Pili Chicken home">
             @if($company?->company_logo)
-                <span class="logo-badge" style="background:#fff;overflow:hidden;padding:4px"><img src="{{ asset('uploads/company/' . $company->company_logo) }}" alt="Pili Pili Chicken" style="width:100%;height:100%;object-fit:contain"></span>
+                <span class="logo-badge" style="background:#fff;overflow:hidden;padding:4px"><img src="{{ file_exists(public_path('resources/frontend/img/company-logo.png')) ? asset('resources/frontend/img/company-logo.png') : asset('uploads/company/' . $company->company_logo) }}" alt="Pili Pili Chicken" width="70" height="70" decoding="async" style="width:100%;height:100%;object-fit:contain"></span>
             @else
                 <span class="logo-badge" aria-hidden="true">
                     <svg width="30" height="30" viewBox="0 0 64 64"><path d="M20 46 C15 32 24 19 40 14 C34 24 37 32 45 37 C35 40 29 44 28 51 C27 57 22 54 20 46 Z" fill="#FFC531"/><path d="M40 14 C42 8 46 5 51 5" fill="none" stroke="#7BC47F" stroke-width="4" stroke-linecap="round"/></svg>

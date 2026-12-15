@@ -15,6 +15,6 @@
                 <span class="price-tag">£{{ number_format((float) $item->price, 2) }}</span>
             @endif
         </div>
-        <a href="{{ route('frontend.menu.show', $item) }}" @spa class="view-link" style="margin-top:12px;display:inline-block">See this dish <i class="bi bi-arrow-right"></i></a>
+        <a href="{{ route('frontend.menu.show', $item) }}" @spa class="view-link" aria-label="See {{ $item->name }}" style="margin-top:12px;display:inline-block">See this dish <i class="bi bi-arrow-right"></i></a>
     </div>
 </article>
