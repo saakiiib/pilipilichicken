@@ -24,7 +24,7 @@
         <div class="gallery-grid reveal" data-gallery style="margin-top:28px">
             @forelse($galleryItems as $g)
                 <div class="gallery-item" data-category="{{ $g->category }}" data-full="{{ $g->image_url }}" role="button" tabindex="0" aria-label="View photo: {{ $g->title ?: 'Pili Pili photo' }}">
-                    <img src="{{ $g->image_url }}" alt="{{ $g->title ?: 'Pili Pili Chicken photo' }}" loading="lazy">
+                    <img src="{{ $g->imageSized(800) }}" @if($g->imageSrcset([600, 800, 1200])) srcset="{{ $g->imageSrcset([600, 800, 1200]) }}" sizes="(max-width: 576px) 92vw, (max-width: 992px) 44vw, 420px" @endif alt="{{ $g->title ?: 'Pili Pili Chicken photo' }}" loading="lazy" decoding="async">
                     @if($g->title)<span class="g-cap"><span class="g-cat">{{ $g->category ?: 'Pili Pili moments' }}</span>{{ $g->title }}</span>@endif
                 </div>
             @empty

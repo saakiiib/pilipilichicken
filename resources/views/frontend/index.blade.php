@@ -1,5 +1,13 @@
 @extends('frontend.master')
 
+@section('head')
+    {{-- Performance (PageSpeed): preload the first hero image so the
+         browser starts fetching it immediately (mobile LCP). --}}
+    @if($banners->isNotEmpty() && $banners->first()->image_url)
+        <link rel="preload" as="image" fetchpriority="high" href="{{ $banners->first()->imageSized(900) }}">
+    @endif
+@endsection
+
 @section('content')
 
 {{-- HERO --}}
@@ -44,7 +52,11 @@
                 @php $heroSlides = $banners->isNotEmpty() ? $banners : collect([(object)['image_url' => 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1200&q=80', 'title' => '']]); @endphp
                 @foreach($heroSlides as $slide)
                     <div class="hero-slide visual-slide {{ $loop->first ? 'active' : '' }}">
-                        <img class="hero-img-main" src="{{ $slide->image_url ?: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1200&q=80' }}" alt="{{ $slide->title ?? 'Pili Pili Chicken dish' }}">
+                        @php
+                            $heroSrc = method_exists($slide, 'imageSized') ? $slide->imageSized(900) : null;
+                            $heroSrcset = method_exists($slide, 'imageSrcset') ? $slide->imageSrcset([600, 900, 1200]) : null;
+                        @endphp
+                        <img class="hero-img-main" src="{{ $heroSrc ?: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=80' }}" @if($heroSrcset) srcset="{{ $heroSrcset }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="{{ $slide->title ?? 'Pili Pili Chicken dish' }}" width="900" height="675" decoding="async" {{ $loop->first ? 'fetchpriority="high"' : 'loading="lazy"' }}>
                     </div>
                 @endforeach
                 <div class="hero-badge-spice floaty">🌶️ Spice<br>levels 0–5<br><span class="hand" style="color:var(--yellow);font-size:1.1rem">pick your brave!</span></div>
@@ -114,7 +126,7 @@
         <div class="grid-2" style="margin-top:34px">
             @foreach($promotions as $promo)
                 <div class="promo-card reveal reveal-d{{ $loop->index + 1 }}">
-                    @if($promo->image_url)<img class="bg" src="{{ $promo->image_url }}" alt="{{ $promo->title }}" loading="lazy">@endif
+                    @if($promo->image_url)<img class="bg" src="{{ $promo->imageSized(900) }}" @if($promo->imageSrcset([700, 900, 1200])) srcset="{{ $promo->imageSrcset([700, 900, 1200]) }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="{{ $promo->title }}" loading="lazy" decoding="async">@endif
                     <div class="promo-overlay">
                         @if($promo->subtitle)<span class="hand" style="color:var(--yellow);font-size:1.4rem">{{ $promo->subtitle }}</span>@endif
                         <h3>{{ $promo->title }}</h3>
@@ -133,7 +145,7 @@
     <div class="container-x">
         <div class="story-grid">
             <div class="reveal">
-                <img class="story-img" src="{{ $homeStory?->image_url ?: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80' }}" alt="{{ $homeStory?->title ?? 'Inside a Pili Pili Chicken restaurant' }}" loading="lazy">
+                <img class="story-img" src="{{ $homeStory?->imageSized(900) ?: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80' }}" @if($homeStory?->imageSrcset([700, 900, 1200])) srcset="{{ $homeStory->imageSrcset([700, 900, 1200]) }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="{{ $homeStory?->title ?? 'Inside a Pili Pili Chicken restaurant' }}" loading="lazy" decoding="async">
                 <span class="hand" style="display:block;text-align:center;margin-top:16px;color:var(--chilli);font-size:1.35rem;transform:rotate(-2deg)">good food, loud colours, zero fuss ↑</span>
             </div>
             <div class="story-content reveal reveal-d1">
@@ -179,7 +191,7 @@
         <div class="gallery-grid reveal" style="margin-top:32px">
             @foreach($galleryItems->take(4) as $g)
                 <a class="gallery-item" href="{{ route('frontend.gallery') }}" @spa>
-                    <img src="{{ $g->image_url }}" alt="{{ $g->title ?: 'Pili Pili gallery photo' }}" loading="lazy">
+                    <img src="{{ $g->imageSized(700) }}" @if($g->imageSrcset([500, 700, 1000])) srcset="{{ $g->imageSrcset([500, 700, 1000]) }}" sizes="(max-width: 576px) 92vw, (max-width: 992px) 44vw, 300px" @endif alt="{{ $g->title ?: 'Pili Pili gallery photo' }}" loading="lazy" decoding="async">
                     @if($g->title)<span class="g-cap"><span class="g-cat">{{ $g->category ?: 'Pili Pili moments' }}</span>{{ $g->title }}</span>@endif
                 </a>
             @endforeach
@@ -200,7 +212,7 @@
                         <div class="stars">{{ str_repeat('★', max(1, min(5, $t->rating ?: 5))) }}{{ str_repeat('☆', 5 - max(1, min(5, $t->rating ?: 5))) }}</div>
                         <p class="testi-quote">“{{ $t->quote }}”</p>
                         <div class="testi-who">
-                            @if($t->image_url)<img src="{{ $t->image_url }}" alt="{{ $t->author_name }}" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:2.5px solid var(--ink)">
+                            @if($t->image_url)<img src="{{ $t->imageSized(160) }}" alt="{{ $t->author_name }}" loading="lazy" decoding="async" width="50" height="50" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:2.5px solid var(--ink)">
                             @else<span class="testi-avatar">{{ strtoupper(substr($t->author_name, 0, 1)) }}</span>@endif
                             <div><div class="name">{{ $t->author_name }}</div>@if($t->author_role)<div class="role">{{ $t->author_role }}</div>@endif</div>
                         </div>

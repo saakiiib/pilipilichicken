@@ -24,7 +24,7 @@
             </div>
 
             <div>
-                <h6>Explore</h6>
+                <h2>Explore</h2>
                 <a href="{{ route('frontend.menu') }}" @spa>Our Menu</a>
                 <a href="{{ route('frontend.about') }}" @spa>Our Story</a>
                 <a href="{{ route('frontend.offers') }}" @spa>Offers &amp; What's On</a>
@@ -35,7 +35,7 @@
             </div>
 
             <div>
-                <h6>Our Restaurants</h6>
+                <h2>Our Restaurants</h2>
                 @forelse($footerLocations as $loc)
                     <a href="{{ route('frontend.location.show', $loc->slug) }}" @spa>{{ $loc->name }}{{ $loc->city ? ' — ' . $loc->city : '' }}</a>
                 @empty
@@ -44,7 +44,7 @@
             </div>
 
             <div class="footer-contact">
-                <h6>Say Hello</h6>
+                <h2>Say Hello</h2>
                 @if($company?->address1)<p><i class="bi bi-geo-alt-fill"></i><span>{{ $company->address1 }}{{ $company->address2 ? ', ' . $company->address2 : '' }}</span></p>@endif
                 @if($company?->phone1)<p><i class="bi bi-telephone-fill"></i><a href="tel:{{ preg_replace('/\s+/', '', $company->phone1) }}" style="display:inline;padding:0">{{ $company->phone1 }}</a></p>@endif
                 @if($company?->email1)<p><i class="bi bi-envelope-fill"></i><a href="mailto:{{ $company->email1 }}" style="display:inline;padding:0">{{ $company->email1 }}</a></p>@endif
@@ -52,7 +52,7 @@
                 <form class="newsletter-form pili-form" method="POST" action="{{ route('frontend.subscribe') }}" style="margin-top:18px;max-width:320px">
                     @csrf
                     <input type="email" name="email" required placeholder="Email for tasty news" aria-label="Email address">
-                    <button type="submit" class="btn btn-yellow btn-sm"><i class="bi bi-send-fill"></i></button>
+                    <button type="submit" class="btn btn-yellow btn-sm" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button>
                 </form>
             </div>
         </div>

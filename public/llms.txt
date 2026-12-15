@@ -1,0 +1,16 @@
+# Pili Pili Chicken
+
+> Pili Pili Chicken is a flame-grilled peri-peri chicken restaurant group. Showcase website (no online ordering); find menus, offers and locations below.
+
+## Pages
+
+- [Home](https://pilipilichicken.mentosoftware.com/): Flame-grilled peri-peri chicken, burgers worth slowing down for — hero, featured menu items, locations, offers and reviews.
+- [Menu](https://pilipilichicken.mentosoftware.com/menu): Full menu of peri-peri chicken burgers, grilled chicken, wings, tenders and sides, filterable by category and spice level.
+- [Locations](https://pilipilichicken.mentosoftware.com/locations): All restaurant locations with addresses, opening hours and contact details.
+- [About](https://pilipilichicken.mentosoftware.com/about): The Pili Pili Chicken story — born from fire, raised on flavour.
+- [Gallery](https://pilipilichicken.mentosoftware.com/gallery): Photos from our kitchens and dining rooms.
+- [Offers](https://pilipilichicken.mentosoftware.com/offers): Current deals and promotions across locations.
+- [Franchising](https://pilipilichicken.mentosoftware.com/franchising): Franchise opportunities with Pili Pili Chicken.
+- [Contact](https://pilipilichicken.mentosoftware.com/contact): Contact form for general questions and feedback.
+- [Privacy Policy](https://pilipilichicken.mentosoftware.com/privacy-policy)
+- [Terms](https://pilipilichicken.mentosoftware.com/terms)

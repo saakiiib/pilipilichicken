@@ -241,7 +241,7 @@ img{max-width:100%}
 
 /* footer */
 .site-footer{background:var(--ink);color:var(--cream);padding:72px 0 0;margin-top:0;position:relative}
-.site-footer h6{font-family:'Anton';letter-spacing:.08em;text-transform:uppercase;font-size:1rem;margin:0 0 18px;color:var(--yellow)}
+.site-footer h6,.site-footer h2{font-family:'Anton';letter-spacing:.08em;text-transform:uppercase;font-size:1rem;margin:0 0 18px;color:var(--yellow)}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
 .site-footer a{display:block;padding:5px 0;font-weight:700;color:#E8D8C3;font-size:.95rem}
 .site-footer a:hover{color:var(--yellow);transform:translateX(4px)}

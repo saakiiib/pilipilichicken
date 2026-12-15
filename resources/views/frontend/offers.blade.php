@@ -19,7 +19,7 @@
                         @if($offer->image_url)
                             <div class="card-img-wrap">
                                 <span class="sticker-badge red">Limited-time</span>
-                                <img src="{{ $offer->image_url }}" alt="{{ $offer->title }}" loading="lazy">
+                                <img src="{{ $offer->imageSized(800) }}" @if($offer->imageSrcset([600, 800, 1200])) srcset="{{ $offer->imageSrcset([600, 800, 1200]) }}" sizes="(max-width: 576px) 92vw, (max-width: 992px) 44vw, 420px" @endif alt="{{ $offer->title }}" loading="lazy" decoding="async">
                             </div>
                         @endif
                         <div class="card-body" style="display:flex;flex-direction:column;flex:1">

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:pilipilichicken.mentosoftware.com:web:site-catalog",
+      "displayName": "Pili Pili Chicken Website Catalog",
+      "type": "application/web-catalog+json",
+      "url": "https://pilipilichicken.mentosoftware.com/llms.txt",
+      "description": "Machine-readable catalog of the Pili Pili Chicken website for AI agents: flame-grilled peri-peri chicken menu, restaurant locations with opening hours, offers and contact information.",
+      "representativeQueries": [
+        "What is on the Pili Pili Chicken menu and what are the prices?",
+        "Where is the nearest Pili Pili Chicken location and what are its opening hours?",
+        "What chicken deals and offers does Pili Pili Chicken have?"
+      ]
+    }
+  ]
+}
