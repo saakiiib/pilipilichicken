@@ -19,18 +19,34 @@ class SubscriberController extends Controller
             return DataTables::of($subscribers)
                 ->addIndexColumn()
                 ->addColumn('status', fn ($row) => $this->statusSwitch($row, route('subscriber.toggleStatus'), '#subscriberTable'))
-                ->addColumn('action', function ($row) {
-                    return '<div class="dropdown"><button class="btn btn-soft-secondary btn-sm dropdown" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ri-more-fill align-middle"></i></button>'
-                        . '<ul class="dropdown-menu dropdown-menu-end">'
-                        . '<li><button class="dropdown-item deleteBtn" data-delete-url="' . route('subscriber.delete', $row->id) . '" data-method="DELETE" data-table="#subscriberTable"><i class="ri-delete-bin-fill align-bottom me-2 text-muted"></i> Delete</button></li>'
-                        . '</ul></div>';
-                })
+                ->addColumn('action', fn ($row) => $this->actionDropdown($row, route('subscriber.delete', $row->id), '#subscriberTable'))
                 ->editColumn('created_at', fn ($row) => $row->created_at?->format('d M Y, h:i A'))
                 ->rawColumns(['status', 'action'])
                 ->make(true);
         }
 
         return spa('admin.subscriber.index');
+    }
+
+    public function edit($id)
+    {
+        return response()->json(Subscriber::findOrFail($id));
+    }
+
+    public function update(Request $request)
+    {
+        $subscriber = Subscriber::findOrFail($request->codeid);
+
+        $validated = $request->validate([
+            'email' => 'required|email|max:255|unique:subscribers,email,' . $subscriber->id,
+            'status' => 'nullable|in:0,1',
+        ]);
+
+        if ($subscriber->update($validated)) {
+            return response()->json(['message' => 'Subscriber updated successfully!'], 200);
+        }
+
+        return response()->json(['message' => 'Failed to update subscriber.'], 500);
     }
 
     public function delete($id)

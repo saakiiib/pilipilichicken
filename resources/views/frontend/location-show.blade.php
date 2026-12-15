@@ -5,6 +5,7 @@
     <div class="container-x">
         <div class="breadcrumb"><a href="{{ route('frontend.home') }}" @spa>Home</a> · <a href="{{ route('frontend.locations') }}" @spa>Locations</a> · {{ $location->name }}</div>
         <span class="eyebrow">{{ $location->is_flagship ? '⭐ our flagship restaurant' : 'come & find us' }}</span>
+        @if($location->is_halal)<span class="eyebrow" style="margin-left:8px">✓ halal certified</span>@endif
         <h1>{{ $location->name }}</h1>
         <p>{{ $location->fullAddress() ?: 'Find us, follow the smell of the grill.' }}</p>
     </div>

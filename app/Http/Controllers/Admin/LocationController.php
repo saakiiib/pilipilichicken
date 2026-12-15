@@ -21,6 +21,7 @@ class LocationController extends Controller
                 ->addColumn('image', fn ($row) => $row->image_url ? '<img src="' . e($row->image_url) . '" class="img-thumbnail" style="max-width:80px;">' : '-')
                 ->addColumn('city', fn ($row) => e($row->city ?? '-'))
                 ->addColumn('flagship', fn ($row) => $row->is_flagship ? '<span class="badge bg-warning text-dark">Flagship</span>' : '-')
+                ->addColumn('halal', fn ($row) => $row->is_halal ? '<span class="badge bg-success">Halal</span>' : '-')
                 ->addColumn('status', fn ($row) => $this->statusSwitch($row, route('location.toggleStatus'), '#locationTable'))
                 ->addColumn('action', function ($row) {
                     return '<div class="dropdown"><button class="btn btn-soft-secondary btn-sm dropdown" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ri-more-fill align-middle"></i></button>'
@@ -30,7 +31,7 @@ class LocationController extends Controller
                         . '<li><button class="dropdown-item deleteBtn" data-delete-url="' . route('location.delete', $row->id) . '" data-method="DELETE" data-table="#locationTable"><i class="ri-delete-bin-fill align-bottom me-2 text-muted"></i> Delete</button></li>'
                         . '</ul></div>';
                 })
-                ->rawColumns(['image', 'flagship', 'status', 'action'])
+                ->rawColumns(['image', 'flagship', 'halal', 'status', 'action'])
                 ->make(true);
         }
 
@@ -56,10 +57,12 @@ class LocationController extends Controller
             'sort_order' => 'nullable|integer|min:0',
             'status' => 'nullable|boolean',
             'is_flagship' => 'nullable|boolean',
+            'is_halal' => 'nullable|boolean',
         ]);
 
         $data['status'] = $request->boolean('status');
         $data['is_flagship'] = $request->boolean('is_flagship');
+        $data['is_halal'] = $request->boolean('is_halal');
         $data['sort_order'] = (int) $request->input('sort_order', 0);
 
         return $data;

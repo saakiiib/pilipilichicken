@@ -60,6 +60,10 @@
                                     <input type="number" min="0" class="form-control" id="sort_order" name="sort_order" value="0">
                                 </div>
                                 <div class="col-md-6">
+                                    <label class="form-label">Allergens</label>
+                                    <input type="text" class="form-control" id="allergens" name="allergens" placeholder="e.g. Gluten, Dairy, Nuts">
+                                </div>
+                                <div class="col-md-6">
                                     <label class="form-label">Image (upload)</label>
                                     <input type="file" class="form-control" id="image" accept="image/*" onchange="previewImage(event, '#preview-image')">
                                     <img id="preview-image" src="#" alt="" class="img-thumbnail rounded mt-3" style="max-width: 300px; display: none;">
@@ -158,6 +162,7 @@
                 fd.append("price", $("#price").val());
                 fd.append("spice_level", $("#spice_level").val());
                 fd.append("badge", $("#badge").val());
+                fd.append("allergens", $("#allergens").val());
                 fd.append("image_url", $("#image_url").val());
                 fd.append("sort_order", $("#sort_order").val());
                 fd.append("is_featured", $("#is_featured").is(':checked') ? 1 : 0);
@@ -210,6 +215,7 @@
                 $("#price").val(data.price);
                 $("#spice_level").val(data.spice_level ?? 1);
                 $("#badge").val(data.badge);
+                $("#allergens").val(data.allergens);
                 $("#sort_order").val(data.sort_order);
                 $("#is_featured").prop('checked', data.is_featured == 1);
                 $("#status").prop('checked', data.status == 1);

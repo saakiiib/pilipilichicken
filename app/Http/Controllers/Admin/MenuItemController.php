@@ -43,6 +43,7 @@ class MenuItemController extends Controller
             'price' => 'nullable|numeric|min:0',
             'spice_level' => 'nullable|integer|min:0|max:5',
             'badge' => 'nullable|string|max:255',
+            'allergens' => 'nullable|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
             'image_url' => 'nullable|url|max:2048',
             'sort_order' => 'nullable|integer|min:0',

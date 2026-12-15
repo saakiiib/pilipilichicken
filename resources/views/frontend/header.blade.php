@@ -24,6 +24,7 @@
                 <li><a href="{{ route('frontend.menu') }}" @spa class="{{ request()->routeIs('frontend.menu') ? 'active' : '' }}">Menu</a></li>
                 <li><a href="{{ route('frontend.about') }}" @spa class="{{ request()->routeIs('frontend.about') ? 'active' : '' }}">Our Story</a></li>
                 <li><a href="{{ route('frontend.locations') }}" @spa class="{{ request()->routeIs('frontend.locations') || request()->routeIs('frontend.location.show') ? 'active' : '' }}">Locations</a></li>
+                <li><a href="{{ route('frontend.offers') }}" @spa class="{{ request()->routeIs('frontend.offers') ? 'active' : '' }}">Offers</a></li>
                 <li><a href="{{ route('frontend.gallery') }}" @spa class="{{ request()->routeIs('frontend.gallery') ? 'active' : '' }}">Gallery</a></li>
                 <li><a href="{{ route('frontend.contact') }}" @spa class="{{ request()->routeIs('frontend.contact') ? 'active' : '' }}">Contact</a></li>
             </ul>

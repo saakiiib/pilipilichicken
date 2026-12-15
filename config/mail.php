@@ -115,4 +115,18 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Contact form recipient
+    |--------------------------------------------------------------------------
+    |
+    | Inbox that receives contact-form notification emails. Set
+    | CONTACT_TO_EMAIL in .env. If empty (or mail is not properly
+    | configured), contact emails are silently skipped — messages are
+    | still saved in the database.
+    |
+    */
+
+    'contact_to' => env('CONTACT_TO_EMAIL'),
+
 ];

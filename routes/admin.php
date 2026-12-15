@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\GalleryItemController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\MenuItemController;
+use App\Http\Controllers\Admin\OfferController;
 use App\Http\Controllers\Admin\PageSeoController;
 use App\Http\Controllers\Admin\PromotionController;
 use App\Http\Controllers\Admin\SiteContentController;
@@ -81,6 +82,14 @@ Route::group(['prefix' => 'admin/', 'middleware' => ['auth', 'is_admin']], funct
     Route::delete('/promotion/{id}', [PromotionController::class, 'delete'])->name('promotion.delete');
     Route::post('/promotion-status', [PromotionController::class, 'toggleStatus'])->name('promotion.toggleStatus');
 
+    // Offers
+    Route::get('/offer', [OfferController::class, 'index'])->name('offer.index');
+    Route::post('/offer', [OfferController::class, 'store'])->name('offer.store');
+    Route::get('/offer/{id}/edit', [OfferController::class, 'edit'])->name('offer.edit');
+    Route::post('/offer-update', [OfferController::class, 'update'])->name('offer.update');
+    Route::delete('/offer/{id}', [OfferController::class, 'delete'])->name('offer.delete');
+    Route::post('/offer-status', [OfferController::class, 'toggleStatus'])->name('offer.toggleStatus');
+
     // Testimonials
     Route::get('/testimonial', [TestimonialController::class, 'index'])->name('testimonial.index');
     Route::post('/testimonial', [TestimonialController::class, 'store'])->name('testimonial.store');
@@ -97,6 +106,8 @@ Route::group(['prefix' => 'admin/', 'middleware' => ['auth', 'is_admin']], funct
 
     // Newsletter subscribers
     Route::get('/subscriber', [SubscriberController::class, 'index'])->name('subscriber.index');
+    Route::get('/subscriber/{id}/edit', [SubscriberController::class, 'edit'])->name('subscriber.edit');
+    Route::post('/subscriber-update', [SubscriberController::class, 'update'])->name('subscriber.update');
     Route::delete('/subscriber/{id}', [SubscriberController::class, 'delete'])->name('subscriber.delete');
     Route::post('/subscriber-status', [SubscriberController::class, 'toggleStatus'])->name('subscriber.toggleStatus');
 

@@ -27,7 +27,9 @@
                 <h6>Explore</h6>
                 <a href="{{ route('frontend.menu') }}" @spa>Our Menu</a>
                 <a href="{{ route('frontend.about') }}" @spa>Our Story</a>
+                <a href="{{ route('frontend.offers') }}" @spa>Offers &amp; What's On</a>
                 <a href="{{ route('frontend.gallery') }}" @spa>Gallery</a>
+                <a href="{{ route('frontend.franchising') }}" @spa>Franchising</a>
                 <a href="{{ route('frontend.contact') }}" @spa>Contact Us</a>
                 <a href="{{ route('frontend.locations') }}" @spa>All Locations</a>
             </div>
@@ -57,6 +59,10 @@
 
         <div class="footer-bottom">
             <span>© {{ date('Y') }} {{ $company->company_name ?? 'Pili Pili Chicken' }}. All rights reserved.</span>
+            <span>
+                <a href="{{ route('frontend.privacy') }}" @spa style="display:inline;padding:0;margin-right:14px">Privacy Policy</a>
+                <a href="{{ route('frontend.terms') }}" @spa style="display:inline;padding:0">Terms &amp; Conditions</a>
+            </span>
             <span class="hand">made fresh, served loud 🌶️</span>
         </div>
     </div>

@@ -11,7 +11,7 @@ class Location extends Model
 
     protected $guarded = [];
 
-    protected $casts = ['status' => 'boolean', 'is_flagship' => 'boolean', 'sort_order' => 'integer'];
+    protected $casts = ['status' => 'boolean', 'is_flagship' => 'boolean', 'is_halal' => 'boolean', 'sort_order' => 'integer'];
 
     public function scopeActive($query)
     {

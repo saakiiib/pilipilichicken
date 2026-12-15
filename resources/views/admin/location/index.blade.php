@@ -83,6 +83,12 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-check form-switch mt-4">
+                                        <input class="form-check-input" type="checkbox" id="is_halal" name="is_halal">
+                                        <label class="form-check-label" for="is_halal">Halal</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check form-switch mt-4">
                                         <input class="form-check-input" type="checkbox" id="status" name="status" checked>
                                         <label class="form-check-label" for="status">Active</label>
                                     </div>
@@ -106,7 +112,7 @@
                 <div class="table-responsive">
                     <table id="locationTable" class="table table-bordered table-striped w-100">
                         <thead>
-                            <tr><th>Sl</th><th>Image</th><th>Name</th><th>City</th><th>Flagship</th><th>Sort</th><th>Status</th><th>Action</th></tr>
+                            <tr><th>Sl</th><th>Image</th><th>Name</th><th>City</th><th>Flagship</th><th>Halal</th><th>Sort</th><th>Status</th><th>Action</th></tr>
                         </thead>
                     </table>
                 </div>
@@ -131,6 +137,7 @@
                     { data: 'name', name: 'name' },
                     { data: 'city', name: 'city' },
                     { data: 'flagship', name: 'flagship', orderable: false, searchable: false },
+                    { data: 'halal', name: 'halal', orderable: false, searchable: false },
                     { data: 'sort_order', name: 'sort_order' },
                     { data: 'status', name: 'status', orderable: false, searchable: false },
                     { data: 'action', name: 'action', orderable: false, searchable: false }
@@ -171,6 +178,7 @@
                 fd.append("image_url", $("#image_url").val());
                 fd.append("sort_order", $("#sort_order").val());
                 fd.append("is_flagship", $("#is_flagship").is(':checked') ? 1 : 0);
+                fd.append("is_halal", $("#is_halal").is(':checked') ? 1 : 0);
                 fd.append("status", $("#status").is(':checked') ? 1 : 0);
                 var img = document.getElementById('image');
                 if (img.files && img.files[0]) fd.append("image", img.files[0]);
@@ -228,6 +236,7 @@
                 $("#map_embed").val(data.map_embed);
                 $("#sort_order").val(data.sort_order);
                 $("#is_flagship").prop('checked', data.is_flagship == 1);
+                $("#is_halal").prop('checked', data.is_halal == 1);
                 $("#status").prop('checked', data.status == 1);
                 $("#codeid").val(data.id);
                 $("#addBtn").val('Update').html('Update');

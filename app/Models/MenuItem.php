@@ -11,6 +11,11 @@ class MenuItem extends Model
 
     protected $guarded = [];
 
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+
     protected $casts = [
         'status' => 'boolean',
         'is_featured' => 'boolean',

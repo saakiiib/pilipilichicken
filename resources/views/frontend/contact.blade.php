@@ -50,6 +50,15 @@
                             <textarea id="message" name="message" rows="6" class="form-control @error('message') is-invalid @enderror" required placeholder="Tell us everything — the good, the spicy and the constructive…">{{ old('message') }}</textarea>
                             @error('message')<span class="invalid-feedback">{{ $message }}</span>@enderror
                         </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="math_answer">Quick math check: {{ $mathQuestion ?? '' }} = ? *</label>
+                            <input id="math_answer" type="text" inputmode="numeric" name="math_answer" class="form-control @error('math_answer') is-invalid @enderror" value="{{ old('math_answer') }}" required placeholder="Your answer">
+                            @error('math_answer')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                        </div>
+                        {{-- Honeypot: humans never see or fill this field. --}}
+                        <div style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden" aria-hidden="true">
+                            <label>Website<input type="text" name="url" tabindex="-1" autocomplete="off"></label>
+                        </div>
                     </div>
                     <button type="submit" class="btn btn-chilli" style="margin-top:22px"><i class="bi bi-send-fill"></i> Send Message 🌶️</button>
                 </form>

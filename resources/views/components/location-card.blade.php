@@ -2,7 +2,7 @@
 
 <article class="card-doodle loc-card">
     <div class="card-img-wrap">
-        @if($location->is_flagship)<span class="sticker-badge">⭐ Flagship</span>@endif
+        @if($location->is_flagship)<span class="sticker-badge">⭐ Flagship</span>@elseif($location->is_halal)<span class="sticker-badge green">✓ Halal</span>@endif
         <img src="{{ $location->image_url ?: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80' }}" alt="{{ $location->name }}" loading="lazy">
     </div>
     <div class="card-body" style="display:flex;flex-direction:column;flex:1">

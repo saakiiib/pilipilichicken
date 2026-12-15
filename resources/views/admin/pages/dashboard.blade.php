@@ -16,6 +16,7 @@
             ['label' => 'Menu Items', 'value' => $stats['menuItems'] ?? 0, 'icon' => 'ri-restaurant-line', 'route' => 'menuItem.index', 'color' => 'warning'],
             ['label' => 'Locations', 'value' => $stats['locations'] ?? 0, 'icon' => 'ri-map-pin-line', 'route' => 'location.index', 'color' => 'success'],
             ['label' => 'Gallery Photos', 'value' => $stats['gallery'] ?? 0, 'icon' => 'ri-gallery-line', 'route' => 'gallery.index', 'color' => 'info'],
+            ['label' => 'Offers', 'value' => $stats['offers'] ?? 0, 'icon' => 'ri-gift-line', 'route' => 'offer.index', 'color' => 'danger'],
             ['label' => 'Unread Messages', 'value' => $stats['unreadMessages'] ?? 0, 'icon' => 'ri-mail-unread-line', 'route' => 'contactMessage.index', 'color' => 'primary'],
             ['label' => 'Subscribers', 'value' => $stats['subscribers'] ?? 0, 'icon' => 'ri-mail-send-line', 'route' => 'subscriber.index', 'color' => 'secondary'],
         ];
@@ -77,6 +78,30 @@
                 </div>
                 @empty
                 <p class="text-muted mb-0">No contact messages yet. Messages from the website contact form will appear here.</p>
+                @endforelse
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-xl-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">Recent Newsletter Subscribers</h5>
+                <a href="{{ route('subscriber.index') }}" @spa class="btn btn-sm btn-soft-primary">View all</a>
+            </div>
+            <div class="card-body">
+                @forelse($latestSubscribers ?? [] as $subscriber)
+                <div class="d-flex align-items-start border-bottom py-2">
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">{{ $subscriber->email }}</h6>
+                        <small class="text-muted">{{ $subscriber->created_at?->diffForHumans() }}</small>
+                    </div>
+                    <span class="badge {{ $subscriber->status ? 'bg-success' : 'bg-secondary' }}">{{ $subscriber->status ? 'Active' : 'Inactive' }}</span>
+                </div>
+                @empty
+                <p class="text-muted mb-0">No subscribers yet. People who join via the newsletter forms will appear here.</p>
                 @endforelse
             </div>
         </div>

@@ -11,12 +11,30 @@ use Yajra\DataTables\Facades\DataTables;
 class PageSeoController extends Controller
 {
     private array $pages = [
-        'home'    => 'Home',
-        'about'    => 'About Us',
-        'menu' => 'Menu',
-        'locations' => 'Locations',
-        'gallery' => 'Gallery',
-        'contact'  => 'Contact',
+        'home'        => 'Home',
+        'menu'        => 'Menu',
+        'locations'   => 'Locations',
+        'about'       => 'About Us',
+        'gallery'     => 'Gallery',
+        'offers'      => "Offers & What's On",
+        'franchising' => 'Franchising',
+        'contact'     => 'Contact',
+        'privacy'     => 'Privacy Policy',
+        'terms'       => 'Terms & Conditions',
+    ];
+
+    // Sensible defaults so every page has unique SEO even before editing.
+    private array $defaults = [
+        'home'        => ['Pili Pili Chicken | Flame-Grilled Peri-Peri Chicken & Burgers', 'Pili Pili Chicken — flame-grilled peri-peri chicken, juicy burgers, wings and loaded fries. Find your nearest restaurant and explore the menu.'],
+        'menu'        => ['Menu | Pili Pili Chicken', 'Explore the Pili Pili Chicken menu — flame-grilled chicken, burgers, wings and sides at every spice level, made fresh to order.'],
+        'locations'   => ['Locations | Pili Pili Chicken', 'Find your nearest Pili Pili Chicken — addresses, opening hours and directions for every flame-grilled restaurant.'],
+        'about'       => ['About Us | Pili Pili Chicken', 'The Pili Pili Chicken story — flame-grilled peri-peri chicken with proper personality, served loud at every restaurant.'],
+        'gallery'     => ['Gallery | Pili Pili Chicken', 'A flavour-full look at Pili Pili Chicken — grills, plates and good times from our restaurants.'],
+        'offers'      => ["Offers & What's On | Pili Pili Chicken", "Pili Pili Chicken deals and what's on — limited-time offers, club specials and tasty reasons to drop by."],
+        'franchising' => ['Franchising | Pili Pili Chicken', 'Open your own Pili Pili Chicken — franchising opportunities, training and support from day one.'],
+        'contact'     => ['Contact Us | Pili Pili Chicken', 'Get in touch with Pili Pili Chicken — questions, feedback, catering or franchising enquiries.'],
+        'privacy'     => ['Privacy Policy | Pili Pili Chicken', 'How Pili Pili Chicken handles your personal data — our privacy policy in plain English.'],
+        'terms'       => ['Terms & Conditions | Pili Pili Chicken', 'Pili Pili Chicken terms and conditions — website use, offers and promotions.'],
     ];
 
     public function index(Request $request)
@@ -24,10 +42,26 @@ class PageSeoController extends Controller
         $validKeys = array_keys($this->pages);
 
         foreach ($this->pages as $key => $label) {
-            PageSeo::firstOrCreate(
+            [$defaultTitle, $defaultDescription] = $this->defaults[$key];
+
+            $record = PageSeo::firstOrCreate(
                 ['page_key' => $key],
-                ['page_label' => $label]
+                [
+                    'page_label'       => $label,
+                    'meta_title'       => $defaultTitle,
+                    'meta_description' => $defaultDescription,
+                ]
             );
+
+            // Backfill any empty fields on existing records with defaults.
+            $record->page_label = $label;
+            if (empty($record->meta_title)) {
+                $record->meta_title = $defaultTitle;
+            }
+            if (empty($record->meta_description)) {
+                $record->meta_description = $defaultDescription;
+            }
+            $record->save();
         }
 
         PageSeo::whereNotIn('page_key', $validKeys)->delete();

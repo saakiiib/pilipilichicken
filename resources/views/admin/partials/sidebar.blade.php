@@ -142,6 +142,14 @@
                 </li>
 
                 <li class="nav-item">
+                    <a href="{{ route('offer.index') }}" @spa
+                        class="nav-link {{ Route::is('offer.*') ? 'active' : '' }}">
+                        <i class="ri-gift-line"></i>
+                        <span>Offers</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
                     <a href="{{ route('testimonial.index') }}" @spa
                         class="nav-link {{ Route::is('testimonial.*') ? 'active' : '' }}">
                         <i class="ri-star-line"></i>
