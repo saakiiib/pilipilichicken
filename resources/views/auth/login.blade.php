@@ -28,9 +28,11 @@
                         </div>
 
                         <div class="mb-3">
+                            @if (Route::has('password.request'))
                             <div class="float-end">
                                 <a href="{{ route('password.request') }}" class="text-muted">Forgot password?</a>
                             </div>
+                            @endif
                             <label for="password" class="form-label">Password</label>
                             <div class="position-relative auth-pass-inputgroup mb-3">
                                 <input id="password" type="password"
@@ -54,11 +56,13 @@
             </div>
         </div>
 
+        @if (Route::has('register'))
         <div class="mt-4 text-center">
             <p class="mb-0">Don't have an account?
                 <a href="{{ route('register') }}" class="fw-semibold text-primary text-decoration-underline">Sign Up</a>
             </p>
         </div>
+        @endif
     </div>
 </div>
 @endsection

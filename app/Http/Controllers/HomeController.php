@@ -8,6 +8,7 @@ use App\Models\GalleryItem;
 use App\Models\Location;
 use App\Models\MenuItem;
 use App\Models\Offer;
+use App\Models\Promotion;
 use App\Models\Subscriber;
 use App\Models\Testimonial;
 use Illuminate\Support\Facades\Auth;
@@ -37,15 +38,17 @@ class HomeController extends Controller
             'locations' => Location::count(),
             'gallery' => GalleryItem::count(),
             'offers' => Offer::count(),
+            'promotions' => Promotion::count(),
             'testimonials' => Testimonial::count(),
             'messages' => ContactMessage::count(),
             'unreadMessages' => ContactMessage::where('status', 0)->count(),
             'subscribers' => Subscriber::count(),
         ];
-        $recentMessages = ContactMessage::latest()->take(5)->get();
+        $latestMessages = ContactMessage::latest()->take(5)->get();
+        $recentMessages = $latestMessages;
         $latestSubscribers = Subscriber::latest()->take(5)->get();
 
-        return spa('admin.pages.dashboard', compact('stats', 'recentMessages', 'latestSubscribers'));
+        return spa('admin.pages.dashboard', compact('stats', 'latestMessages', 'recentMessages', 'latestSubscribers'));
     }
 
     public function userHome()

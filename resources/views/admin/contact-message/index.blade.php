@@ -1,12 +1,12 @@
 @extends('admin.pages.master')
-@section('title', 'Messages')
+@section('title', 'Contact Messages')
 @section('content')
 
     <div class="container-fluid" id="contentContainer">
         <div class="card">
             <div class="card-header"><h4 class="card-title mb-0">Contact Messages</h4></div>
             <div class="card-body">
-                <p class="text-muted small mb-3">Messages from the website contact form. Click <strong>View</strong> to read a message — viewing marks it as read.</p>
+                <p class="text-muted small mb-3">Messages from the Contact and Franchising forms. Click <strong>View</strong> to read a message — viewing marks it as read.</p>
                 <div class="table-responsive">
                     <table id="contactMessageTable" class="table table-bordered table-striped w-100">
                         <thead>

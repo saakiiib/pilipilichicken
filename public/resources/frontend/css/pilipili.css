@@ -1,13 +1,15 @@
 :root{
-  --cream:#FFF6E9; --cream-2:#FFF1DC; --ink:#201713; --ink-2:#3A2A21;
-  --chilli:#D92B1C; --chilli-dark:#B71E12; --orange:#FF7A1A; --yellow:#FFC531; --yellow-soft:#FFE3A3;
-  --green:#2E7D32; --pink:#FFD9C7; --line:#201713;
+  /* aged plaster palette — cream wall, soot ink, distressed flame red, ochre */
+  --plaster:#EFE3C8; --paper:#FBF4E0;
+  --cream:#F3E9D2; --cream-2:#EADFC6; --ink:#211713; --ink-2:#3A2A21;
+  --chilli:#BE2418; --chilli-dark:#9E1B10; --orange:#C65D1B; --yellow:#D9A441; --yellow-soft:#EAD9AF;
+  --green:#466B34; --pink:#E8CDB5; --line:#211713; --plaster-dark:#241A14;
   --shadow:7px 7px 0 var(--ink);
   --radius:22px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Nunito Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink);margin:0;overflow-x:hidden}
+body{font-family:'Nunito Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background-color:var(--plaster);background-image:url('../img/rustic-plaster.jpg');background-size:cover;background-position:center;background-attachment:fixed;color:var(--ink);margin:0;overflow-x:hidden}
 h1,h2,h3,.display-font{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;margin-top:0}
 .hand{font-family:'Caveat',cursive;text-transform:none;letter-spacing:0}
 a{text-decoration:none;color:inherit}
@@ -21,7 +23,7 @@ img{max-width:100%}
 .flash-msg.error{background:#FFE4E0;border-color:var(--chilli)}
 
 /* ---------- header ---------- */
-.site-header{position:sticky;top:0;z-index:1000;background:var(--cream);border-bottom:3px solid var(--ink)}
+.site-header{position:sticky;top:0;z-index:1000;background-color:var(--paper);background-image:linear-gradient(rgba(251,244,224,.84),rgba(251,244,224,.84)),url('../img/rustic-plaster.jpg');background-size:cover;background-position:center;border-bottom:3px solid var(--ink)}
 .site-header .container-x{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:26px}
 .logo-wrap{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .logo-badge{width:52px;height:52px;border-radius:16px;background:var(--chilli);border:2.5px solid var(--ink);display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink);transform:rotate(-4deg)}
@@ -58,14 +60,14 @@ img{max-width:100%}
 .eyebrow::before{content:"✦";font-family:'Nunito Sans';font-size:.9rem;color:var(--orange)}
 .section-title{font-size:clamp(2rem,4.6vw,3.4rem);margin:6px 0 12px}
 .section-title .hl{color:var(--chilli);position:relative;white-space:nowrap}
-.section-title .hl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q12 0 25 4 T50 4 T75 4 T100 4' fill='none' stroke='%23FF7A1A' stroke-width='3'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.section-title .hl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q12 0 25 4 T50 4 T75 4 T100 4' fill='none' stroke='%23C65D1B' stroke-width='3'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .section-sub{max-width:640px;font-size:1.06rem;line-height:1.7;color:#5b4636;font-weight:600}
 .bg-dark-sec .section-sub{color:#E8D8C3}
 .center{text-align:center}.center .section-sub{margin-left:auto;margin-right:auto}
 
 /* ---------- hero ---------- */
-.hero{position:relative;padding:64px 0 0;overflow:hidden;background:radial-gradient(circle at 88% 8%,#FFE0B8 0,transparent 34%),radial-gradient(circle at 6% 90%,#FFD9C7 0,transparent 30%),var(--cream)}
-.hero-dots{position:absolute;inset:0;background-image:radial-gradient(var(--ink) 1.2px,transparent 1.3px);background-size:26px 26px;opacity:.07;pointer-events:none}
+.hero{position:relative;padding:64px 0 0;overflow:hidden;background:radial-gradient(circle at 88% 8%,rgba(217,164,65,.20) 0,transparent 34%),radial-gradient(circle at 6% 90%,rgba(190,36,24,.10) 0,transparent 32%),transparent}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(80,58,38,.55) 1px,transparent 1.2px);background-size:26px 26px;opacity:.05;pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding-bottom:78px}
 .hero-sticker{display:inline-block;background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:8px 18px;font-weight:900;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
 .hero h1{font-size:clamp(3rem,7.4vw,5.9rem);margin:20px 0 8px}
@@ -95,7 +97,7 @@ img{max-width:100%}
 .floaty{animation:floaty 4.5s ease-in-out infinite}
 
 /* ---------- marquee ---------- */
-.marquee-strip{background:linear-gradient(90deg,var(--chilli-dark) 0%,var(--chilli) 38%,#E83A20 55%,var(--chilli) 72%,var(--chilli-dark) 100%);color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-1.3deg) scale(1.03);overflow:hidden;padding:14px 0;position:relative;z-index:5;box-shadow:0 12px 28px rgba(32,23,19,.22);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.marquee-strip{background:linear-gradient(90deg,var(--chilli-dark) 0%,var(--chilli) 38%,#C9331F 55%,var(--chilli) 72%,var(--chilli-dark) 100%);color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-1.3deg) scale(1.03);overflow:hidden;padding:14px 0;position:relative;z-index:5;box-shadow:0 12px 28px rgba(32,23,19,.22);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .marquee-track{display:flex;align-items:center;width:max-content;animation:marquee 34s linear infinite;gap:0;will-change:transform}
 .marquee-strip:hover .marquee-track{animation-play-state:paused}
 .marquee-track span{font-family:'Anton';font-size:1.08rem;letter-spacing:.1em;text-transform:uppercase;padding:0 20px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.18)}
@@ -181,8 +183,8 @@ img{max-width:100%}
 .lightbox .lb-cap{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#fff;font-family:'Caveat';font-size:1.5rem}
 
 /* page hero */
-.page-hero{background:var(--ink);color:var(--cream);padding:70px 0 64px;position:relative;overflow:hidden;text-align:center}
-.page-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,246,233,.16) 1.4px,transparent 1.5px);background-size:24px 24px}
+.page-hero{background-color:var(--plaster-dark);background-image:url('../img/rustic-plaster-dark.jpg');background-size:cover;background-position:center;color:var(--cream);padding:70px 0 64px;position:relative;overflow:hidden;text-align:center}
+.page-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 0%,rgba(217,164,65,.16),transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(190,36,24,.18),transparent 55%)}
 .page-hero h1{font-size:clamp(2.5rem,6vw,4.4rem);position:relative;margin:8px 0 10px}
 .page-hero .eyebrow{color:var(--yellow)}
 .page-hero p{position:relative;max-width:620px;margin:0 auto;font-weight:600;line-height:1.7;color:#E8D8C3}
@@ -266,8 +268,81 @@ img{max-width:100%}
 .empty-state .big{font-family:'Caveat';font-size:2rem;color:var(--chilli)}
 .empty-state p{font-weight:600;color:#63503F}
 
+/* ---------- rustic plaster theme ---------- */
+/* Paper cards sit on the plaster wall like worn menus pinned up */
+.card-doodle,.cat-tile,.stat-box,.testi-card,.form-card,.value-card,.empty-state,.chip,.btn-light,.hours-table,.flash-msg{
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(251,244,224,.93),rgba(251,244,224,.93)),url('../img/rustic-plaster.jpg');
+  background-size:cover;background-position:center;
+}
+.bg-dark-sec{background-color:var(--plaster-dark);background-image:url('../img/rustic-plaster-dark.jpg');background-size:cover;background-position:center}
+.bg-cream-2{background-color:var(--cream-2);background-image:linear-gradient(rgba(234,223,198,.88),rgba(234,223,198,.88)),url('../img/rustic-plaster.jpg');background-size:cover;background-position:center}
+.bg-chilli{background-color:var(--chilli);background-image:linear-gradient(rgba(190,36,24,.90),rgba(158,27,16,.94)),url('../img/rustic-plaster-dark.jpg');background-size:cover;background-position:center}
+.site-footer{background-color:var(--plaster-dark);background-image:url('../img/rustic-plaster-dark.jpg');background-size:cover;background-position:center}
+.info-card{background-color:var(--plaster-dark);background-image:url('../img/rustic-plaster-dark.jpg');background-size:cover;background-position:center}
+.cta-band{background-color:var(--chilli);background-image:linear-gradient(rgba(190,36,24,.90),rgba(158,27,16,.94)),url('../img/rustic-plaster-dark.jpg');background-size:cover;background-position:center}
+/* warm, aged photo treatment so pictures sit in the plaster world */
+.card-img-wrap img,.hero-img-main,.story-img,.gallery-item img{filter:sepia(.16) saturate(1.04) contrast(1.02)}
+/* aged sticker greens */
+.sticker-badge.green{background:#CBDDB4}
+
+/* ---------- design polish v2 ---------- */
+/* fine film grain over everything — unifies plaster, photos and cards */
+body::after{content:"";position:fixed;inset:0;z-index:2500;pointer-events:none;opacity:.055;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+/* visible keyboard focus, rustic style */
+:focus-visible{outline:3px dashed var(--chilli);outline-offset:3px;border-radius:6px}
+/* aged scrollbar */
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--cream-2);border-left:2px solid var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--ink);border-radius:8px;border:2px solid var(--cream-2)}
+::-webkit-scrollbar-thumb:hover{background:var(--chilli)}
+/* header grounding shadow */
+.site-header{box-shadow:0 6px 0 rgba(33,23,19,.10)}
+/* tape strips pinning the hero photo to the wall */
+.hero-visual::before,.hero-visual::after{content:"";position:absolute;width:118px;height:30px;background:linear-gradient(rgba(234,217,175,.82),rgba(234,217,175,.68));background-image:linear-gradient(rgba(234,217,175,.80),rgba(234,217,175,.66)),url('../img/rustic-plaster.jpg');background-size:cover;box-shadow:0 2px 6px rgba(33,23,19,.25);z-index:4;top:-14px}
+.hero-visual::before{left:28px;transform:rotate(-9deg)}
+.hero-visual::after{right:28px;transform:rotate(7deg)}
+/* print mis-registration on headline words */
+.hero h1 .line-chilli{text-shadow:3px 3px 0 rgba(33,23,19,.20)}
+.page-hero h1{text-shadow:4px 4px 0 rgba(190,36,24,.45)}
+/* paint swipe behind highlighted headline words */
+.section-title .hl{background:linear-gradient(transparent 60%,rgba(217,164,65,.42) 60%,rgba(217,164,65,.42) 94%,transparent 94%);padding:0 .06em}
+/* eyebrow as a little torn label (except on dark heroes) */
+.eyebrow{background:rgba(251,244,224,.75);border:2px dashed rgba(33,23,19,.40);border-radius:999px;padding:3px 14px}
+.page-hero .eyebrow,.bg-dark-sec .eyebrow{background:transparent;border:none;padding:0}
+/* cream bands get hard signage edges so sections read as painted stripes on the wall */
+.bg-cream-2{box-shadow:inset 0 2px 0 rgba(33,23,19,.16),inset 0 -2px 0 rgba(33,23,19,.16)}
+/* marquee sits like a taped ribbon, overlapping the section below instead of floating above a straight line */
+.marquee-strip{margin:12px -8px -20px;z-index:6}
+/* footer gets a flame-red top edge */
+.site-footer{border-top:5px solid var(--chilli)}
+/* pinned-menu card rotations in grids (hover still lifts, via stronger rule below) */
+.grid-3 .card-doodle:nth-child(3n+1),.grid-4 .card-doodle:nth-child(4n+1){transform:rotate(-.5deg)}
+.grid-3 .card-doodle:nth-child(3n+2),.grid-4 .card-doodle:nth-child(4n+2){transform:rotate(.45deg)}
+.grid-3 .card-doodle:nth-child(3n),.grid-4 .card-doodle:nth-child(4n+3){transform:rotate(-.3deg)}
+.grid-3 .card-doodle:hover,.grid-4 .card-doodle:hover{transform:translate(-3px,-4px) rotate(-.6deg)}
+/* price as a stamped ticket */
+.price-tag{display:inline-block;background-color:var(--yellow-soft);background-image:linear-gradient(rgba(234,217,175,.55),rgba(234,217,175,.55)),url('../img/rustic-plaster.jpg');background-size:cover;background-position:center;border:2px dashed var(--ink);border-radius:10px;padding:3px 12px;transform:rotate(-2deg)}
+/* sticker badges get a worn print wash */
+.sticker-badge{background-image:linear-gradient(rgba(251,244,224,.28),rgba(251,244,224,.28)),url('../img/rustic-plaster-dark.jpg');background-size:cover;background-position:center}
+.sticker-badge.red{background-image:linear-gradient(rgba(190,36,24,.88),rgba(158,27,16,.92)),url('../img/rustic-plaster-dark.jpg')}
+/* hero price badge: inner dashed stamp ring + gentle float */
+.hero-badge-price{background-color:var(--yellow);background-image:linear-gradient(rgba(217,164,65,.92),rgba(217,164,65,.92)),url('../img/rustic-plaster.jpg');background-size:cover;background-position:center;animation:badgeFloat 5s ease-in-out infinite}
+.hero-badge-price::after{content:"";position:absolute;inset:7px;border:2px dashed rgba(33,23,19,.55);border-radius:50%;pointer-events:none}
+@keyframes badgeFloat{0%,100%{transform:rotate(9deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+/* category emoji pops on hover */
+.cat-tile .cat-emoji{transition:transform .25s;display:inline-block}
+.cat-tile:hover .cat-emoji{transform:scale(1.18) rotate(-7deg)}
+/* gallery photos deepen their aged tone on hover */
+.gallery-item:hover img{filter:sepia(.38) saturate(1.02) contrast(1.04)}
+/* buttons press into their shadow */
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn-dark:active{box-shadow:2px 2px 0 var(--chilli)}
+.btn-chilli:active,.btn-yellow:active,.btn-light:active{box-shadow:2px 2px 0 var(--ink)}
+
 /* responsive */
 @media(max-width:992px){
+  body{background-attachment:scroll;background-size:auto 100%;background-position:top center}
   .hero-grid,.story-grid,.detail-grid{grid-template-columns:1fr}
   .hero{padding-top:38px}
   .hero-img-main{aspect-ratio:4/3.4}
@@ -275,7 +350,7 @@ img{max-width:100%}
   .gallery-grid{grid-template-columns:repeat(3,1fr)}
   .stat-band{grid-template-columns:repeat(2,1fr)}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .main-nav{display:none;position:absolute;top:100%;left:14px;right:14px;background:var(--cream);border:2.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:14px}
+  .main-nav{display:none;position:absolute;top:100%;left:14px;right:14px;background-color:var(--paper);background-image:linear-gradient(rgba(251,244,224,.95),rgba(251,244,224,.95)),url('../img/rustic-plaster.jpg');background-size:cover;background-position:center;border:2.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:14px}
   .main-nav.open{display:block}
   .main-nav ul{flex-direction:column;align-items:stretch}
   .main-nav a{display:block;text-align:center;padding:13px}

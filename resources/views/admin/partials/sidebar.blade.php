@@ -94,22 +94,6 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('banner.index') }}" @spa
-                        class="nav-link {{ Route::is('banner.*') ? 'active' : '' }}">
-                        <i class="ri-image-line"></i>
-                        <span>Banners</span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('siteContent.index') }}" @spa
-                        class="nav-link {{ Route::is('siteContent.*') ? 'active' : '' }}">
-                        <i class="ri-layout-line"></i>
-                        <span>Homepage Content</span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
                     <a href="{{ route('menuItem.index') }}" @spa
                         class="nav-link {{ Route::is('menuItem.*') ? 'active' : '' }}">
                         <i class="ri-restaurant-line"></i>
@@ -120,24 +104,8 @@
                 <li class="nav-item">
                     <a href="{{ route('location.index') }}" @spa
                         class="nav-link {{ Route::is('location.*') ? 'active' : '' }}">
-                        <i class="ri-map-pin-line"></i>
+                        <i class="ri-map-pin-2-line"></i>
                         <span>Locations</span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('gallery.index') }}" @spa
-                        class="nav-link {{ Route::is('gallery.*') ? 'active' : '' }}">
-                        <i class="ri-gallery-line"></i>
-                        <span>Gallery</span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('promotion.index') }}" @spa
-                        class="nav-link {{ Route::is('promotion.*') ? 'active' : '' }}">
-                        <i class="ri-megaphone-line"></i>
-                        <span>Promotions</span>
                     </a>
                 </li>
 
@@ -152,16 +120,8 @@
                 <li class="nav-item">
                     <a href="{{ route('testimonial.index') }}" @spa
                         class="nav-link {{ Route::is('testimonial.*') ? 'active' : '' }}">
-                        <i class="ri-star-line"></i>
+                        <i class="ri-double-quotes-l"></i>
                         <span>Testimonials</span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('contactMessage.index') }}" @spa
-                        class="nav-link {{ Route::is('contactMessage.*') ? 'active' : '' }}">
-                        <i class="ri-mail-line"></i>
-                        <span>Messages</span>
                     </a>
                 </li>
 
@@ -170,6 +130,14 @@
                         class="nav-link {{ Route::is('subscriber.*') ? 'active' : '' }}">
                         <i class="ri-mail-send-line"></i>
                         <span>Subscribers</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('contactMessage.index') }}" @spa
+                        class="nav-link {{ Route::is('contactMessage.*') ? 'active' : '' }}">
+                        <i class="ri-message-3-line"></i>
+                        <span>Contact Messages</span>
                     </a>
                 </li>
 

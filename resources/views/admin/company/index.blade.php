@@ -118,8 +118,9 @@
                                                     class="form-control @error('company_logo') is-invalid @enderror"
                                                     name="company_logo" onchange="previewImage(event, '#company_logo_preview')"
                                                     accept="image/*">
+                                                <small class="text-muted d-block mt-1">Shown in the site header (black bar) — upload a white logo with transparent background (PNG). A JPG will show as a white box.</small>
                                             </div>
-                                            <img class="img-thumbnail mt-2" id="company_logo_preview" style="max-height: 100px;"
+                                            <img class="img-thumbnail mt-2" id="company_logo_preview" style="max-height: 100px; background:#161310;"
                                                 src="{{ $data->company_logo ? asset('uploads/company/' . $data->company_logo) : '' }}"
                                                 alt="">
                                         </div>
@@ -131,8 +132,9 @@
                                                     class="form-control @error('footer_logo') is-invalid @enderror"
                                                     name="footer_logo" onchange="previewImage(event, '#footer_logo_preview')"
                                                     accept="image/*">
+                                                <small class="text-muted d-block mt-1">Shown in the site footer (black background). Leave empty to use the Company Logo. Transparent PNG works best.</small>
                                             </div>
-                                            <img class="img-thumbnail mt-2" id="footer_logo_preview" style="max-height: 100px;"
+                                            <img class="img-thumbnail mt-2" id="footer_logo_preview" style="max-height: 100px; background:#161310;"
                                                 src="{{ $data->footer_logo ? asset('uploads/company/' . $data->footer_logo) : '' }}"
                                                 alt="">
                                         </div>
