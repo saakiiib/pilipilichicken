@@ -19,7 +19,7 @@
 
         <div class="detail-grid" style="margin-top:26px">
             <div class="reveal">
-                <img class="story-img" src="{{ $menuItem->imageSized(1000) ?: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1000&q=80' }}" @if($menuItem->imageSrcset([700, 1000, 1400])) srcset="{{ $menuItem->imageSrcset([700, 1000, 1400]) }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="{{ $menuItem->name }}" fetchpriority="high" decoding="async">
+                <img class="story-img" src="{{ $menuItem->imageSized(1000) ?: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=1000&q=60' }}" @if($menuItem->imageSrcset([700, 1000])) srcset="{{ $menuItem->imageSrcset([700, 1000]) }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="{{ $menuItem->name }}" fetchpriority="high" decoding="async">
             </div>
 
             <div class="reveal reveal-d1">

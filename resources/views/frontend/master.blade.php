@@ -138,10 +138,19 @@
     <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"></noscript>
 
-    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
+    {{-- Bootstrap Icons self-hosted with font-display:swap (fixes
+         PageSpeed "Font display" audit; CDN version uses block). --}}
+    <link rel="preload" as="style" href="{{ asset('resources/frontend/css/bootstrap-icons.css') }}?v={{ filemtime(public_path('resources/frontend/css/bootstrap-icons.css')) }}" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ asset('resources/frontend/css/bootstrap-icons.css') }}?v={{ filemtime(public_path('resources/frontend/css/bootstrap-icons.css')) }}"></noscript>
 
-    <link rel="stylesheet" href="{{ asset('resources/frontend/css/pilipili.css') }}?v={{ filemtime(public_path('resources/frontend/css/pilipili.css')) }}">
+    {{-- pilipili.css inlined (same approach as friesnbuns): removes the
+         render-blocking request that delayed the hero H1 on mobile.
+         Relative ../img/ URLs are rewritten to absolute asset URLs. --}}
+    @php
+        $piliCss = file_get_contents(public_path('resources/frontend/css/pilipili.css'));
+        $piliCss = str_replace('../img/', asset('resources/frontend/img') . '/', $piliCss);
+    @endphp
+    <style>{!! $piliCss !!}</style>
 
     @yield('style')
     @yield('head')

@@ -16,7 +16,7 @@
         <div class="detail-grid">
             <div>
                 <div class="reveal">
-                    <img class="story-img" src="{{ $location->imageSized(1000) ?: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80' }}" @if($location->imageSrcset([700, 1000, 1400])) srcset="{{ $location->imageSrcset([700, 1000, 1400]) }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="{{ $location->name }}" fetchpriority="high" decoding="async">
+                    <img class="story-img" src="{{ $location->imageSized(1000) ?: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=60' }}" @if($location->imageSrcset([700, 1000])) srcset="{{ $location->imageSrcset([700, 1000]) }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="{{ $location->name }}" fetchpriority="high" decoding="async">
                 </div>
                 @if($location->featureList())
                     <div class="chip-row reveal" style="margin-top:22px">

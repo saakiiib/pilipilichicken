@@ -3,7 +3,7 @@
 <article class="card-doodle">
     <div class="card-img-wrap">
         @if($item->badge)<span class="sticker-badge {{ str_contains(strtolower($item->badge), 'new') ? 'green' : 'red' }}">{{ $item->badge }}</span>@endif
-        <img src="{{ $item->imageSized(640) ?: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=640&q=80' }}" @if($item->imageSized(640) && $item->imageSrcset([480, 640, 960])) srcset="{{ $item->imageSrcset([480, 640, 960]) }}" sizes="(max-width: 576px) 92vw, (max-width: 992px) 44vw, 400px" @endif alt="{{ $item->name }}" loading="lazy" decoding="async" width="640" height="480">
+        <img src="{{ $item->imageSized(640) ?: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=640&q=60' }}" @if($item->imageSized(640) && $item->imageSrcset([480, 640, 800])) srcset="{{ $item->imageSrcset([480, 640, 800]) }}" sizes="(max-width: 576px) 92vw, (max-width: 992px) 44vw, 400px" @endif alt="{{ $item->name }}" loading="lazy" decoding="async" width="640" height="480">
     </div>
     <div class="card-body">
         @if($item->category)<p class="hand" style="color:var(--orange);font-size:1.15rem;margin:0 0 2px">{{ $item->category->parent?->name ?? $item->category->name }}</p>@endif

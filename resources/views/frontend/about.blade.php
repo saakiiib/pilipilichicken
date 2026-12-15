@@ -14,7 +14,7 @@
     <div class="container-x">
         <div class="story-grid">
             <div class="reveal">
-                <img class="story-img" src="{{ $story?->imageSized(900) ?: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80' }}" @if($story?->imageSrcset([700, 900, 1200])) srcset="{{ $story->imageSrcset([700, 900, 1200]) }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="Inside Pili Pili Chicken" loading="lazy" decoding="async">
+                <img class="story-img" src="{{ $story?->imageSized(900) ?: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=60' }}" @if($story?->imageSrcset([600, 900])) srcset="{{ $story->imageSrcset([600, 900]) }}" sizes="(max-width: 992px) 92vw, 560px" @endif alt="Inside Pili Pili Chicken" loading="lazy" decoding="async">
                 <span class="hand" style="display:block;text-align:center;margin-top:16px;color:var(--chilli);font-size:1.35rem;transform:rotate(-2deg)">where the magic (and the marinade) happens</span>
             </div>
             <div class="story-content reveal reveal-d1">
@@ -66,7 +66,7 @@
         <div class="gallery-grid reveal" style="margin-top:30px;grid-template-columns:repeat(4,1fr)">
             @foreach($galleryItems as $g)
                 <a class="gallery-item" href="{{ route('frontend.gallery') }}" @spa>
-                    <img src="{{ $g->imageSized(700) }}" @if($g->imageSrcset([500, 700, 1000])) srcset="{{ $g->imageSrcset([500, 700, 1000]) }}" sizes="(max-width: 576px) 92vw, (max-width: 992px) 44vw, 300px" @endif alt="{{ $g->title ?: 'Pili Pili moment' }}" loading="lazy" decoding="async">
+                    <img src="{{ $g->imageSized(700) }}" @if($g->imageSrcset([500, 700])) srcset="{{ $g->imageSrcset([500, 700]) }}" sizes="(max-width: 576px) 92vw, (max-width: 992px) 44vw, 300px" @endif alt="{{ $g->title ?: 'Pili Pili moment' }}" loading="lazy" decoding="async">
                     @if($g->title)<span class="g-cap"><span class="g-cat">{{ $g->category ?: '' }}</span>{{ $g->title }}</span>@endif
                 </a>
             @endforeach

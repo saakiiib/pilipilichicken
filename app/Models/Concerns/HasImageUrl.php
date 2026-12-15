@@ -41,7 +41,7 @@ trait HasImageUrl
             $url .= (Str::contains($url, '?') ? '&' : '?') . 'w=' . $width;
         }
 
-        return preg_replace('/([?&])q=\d+/', '$1q=80', $url);
+        return preg_replace('/([?&])q=\d+/', '$1q=60', $url);
     }
 
     public function imageSrcset(array $widths = [480, 640, 960]): ?string
