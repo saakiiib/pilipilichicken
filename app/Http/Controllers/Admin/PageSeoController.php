@@ -119,13 +119,13 @@ class PageSeoController extends Controller
                 unlink(public_path($pageSeo->meta_image));
             }
 
-            $name = time() . '.webp';
+            $name = time() . '.jpg';
             Image::make($request->file('meta_image'))
                 ->resize(1200, 630, function ($constraint) {
                     $constraint->aspectRatio();
                     $constraint->upsize();
                 })
-                ->encode('webp', 80)
+                ->encode('jpg', 85)
                 ->save($path . $name);
 
             $data['meta_image'] = 'uploads/page-seo/' . $name;

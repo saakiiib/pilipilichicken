@@ -108,7 +108,7 @@ class CompanyDetailsController extends Controller
         // Handle Meta OG Image Upload
         if ($request->hasFile('meta_og_image')) {
             $metaOgImage = $request->file('meta_og_image');
-            $metaOgImageName = 'meta_og_' . time() . '.webp';
+            $metaOgImageName = 'meta_og_' . time() . '.jpg';
             $path = public_path('uploads/company/meta/');
 
             if (!file_exists($path)) {
@@ -124,7 +124,7 @@ class CompanyDetailsController extends Controller
                     $constraint->aspectRatio();
                     $constraint->upsize();
                 })
-                ->encode('webp', 80)
+                ->encode('jpg', 85)
                 ->save($path . $metaOgImageName);
 
             $data->meta_og_image = $metaOgImageName;

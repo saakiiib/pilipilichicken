@@ -341,9 +341,16 @@ class FrontendController extends Controller
 
         $keywords = $pageSeo?->meta_keywords ?: $keywords ?: $company?->meta_keywords;
 
-        $image = $image ?: ($pageSeo?->meta_image ? asset($pageSeo->meta_image) : ($company?->meta_image ? asset('uploads/company/meta/' . $company->meta_image) : asset('favicon.svg')));
+        // Social preview image must be a raster image (JPG/PNG) — crawlers ignore SVG like favicon.svg.
+        // Resolution order: explicit image passed in > page SEO image > company OG image > built-in 1200x630 default.
+        $image = $image
+            ?: (($pageSeo?->meta_image && file_exists(public_path($pageSeo->meta_image))) ? asset($pageSeo->meta_image) : null)
+            ?: (($company?->meta_image && file_exists(public_path('uploads/company/meta/' . $company->meta_image))) ? asset('uploads/company/meta/' . $company->meta_image) : null)
+            ?: asset('og-image.jpg');
 
         OpenGraph::setUrl(url()->current());
+        OpenGraph::setSiteName($company?->company_name ?: 'Pili Pili Chicken');
+        Twitter::setType('summary_large_image');
 
         if ($title) {
             SEOMeta::setTitle($title);

@@ -29,7 +29,7 @@ return [
             'title'       => false,
             'description' => false,
             'url'         => false,
-            'type'        => false,
+            'type'        => 'website',
             'site_name'   => false,
             'images'      => [],
         ],
@@ -37,8 +37,7 @@ return [
 
     'twitter' => [
         'defaults' => [
-            'card' => false,
-            'site' => false,
+            'card' => 'summary_large_image',
         ],
     ],
 
