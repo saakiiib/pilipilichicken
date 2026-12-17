@@ -109,7 +109,19 @@
     @endif
 
     @if (!empty($company->fav_icon))
-        <link rel="icon" href="{{ asset('uploads/company/' . $company->fav_icon) }}" sizes="48x48" type="image/svg+xml">
+        @php
+            $favExt = strtolower(pathinfo($company->fav_icon, PATHINFO_EXTENSION));
+            $favType = match ($favExt) {
+                'svg' => 'image/svg+xml',
+                'ico' => 'image/x-icon',
+                'png' => 'image/png',
+                'jpg', 'jpeg' => 'image/jpeg',
+                'gif' => 'image/gif',
+                'webp' => 'image/webp',
+                default => 'image/x-icon',
+            };
+        @endphp
+        <link rel="icon" href="{{ asset('uploads/company/' . $company->fav_icon) }}" type="{{ $favType }}">
     @else
         <link rel="icon" href="{{ asset('favicon.svg') }}" sizes="48x48" type="image/svg+xml">
     @endif

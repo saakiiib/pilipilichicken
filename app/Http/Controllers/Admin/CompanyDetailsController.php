@@ -50,7 +50,7 @@ class CompanyDetailsController extends Controller
             'sort_code' => 'nullable|string',
             'bank' => 'nullable|string',
             'opening_time' => 'nullable|string',
-            'fav_icon' => 'nullable|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'fav_icon' => 'nullable|mimes:jpeg,png,jpg,gif,svg,webp,ico|max:2048',
             'company_logo' => 'nullable|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             'footer_logo' => 'nullable|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             'meta_og_image' => 'nullable|mimes:jpeg,png,jpg,gif,webp|max:2048',
