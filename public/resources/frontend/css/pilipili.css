@@ -253,6 +253,12 @@ img{max-width:100%}
 .site-footer a{display:block;padding:5px 0;font-weight:700;color:#E8D8C3;font-size:.95rem}
 .site-footer a:hover{color:var(--yellow);transform:translateX(4px)}
 .footer-brand p{color:#C9B291;line-height:1.7;font-weight:600;max-width:320px}
+.site-footer a.footer-logo-link{display:inline-flex;align-items:center;padding:0;max-width:100%}
+.site-footer a.footer-logo-link:hover{transform:none}
+.footer-logo-img{display:block;height:60px;width:auto;max-width:220px;object-fit:contain}
+.footer-credit{color:#C9B291}
+.footer-credit a{display:inline;padding:0;color:var(--yellow);font-weight:800}
+.footer-credit a:hover{transform:none;color:var(--cream)}
 .social-row{display:flex;gap:11px;margin-top:20px}
 .social-row a{width:44px;height:44px;border-radius:13px;border:2.5px solid var(--cream);display:grid;place-items:center;font-size:1.1rem;color:var(--cream);padding:0}
 .social-row a:hover{background:var(--chilli);color:#fff;transform:rotate(-6deg);border-color:var(--chilli)}

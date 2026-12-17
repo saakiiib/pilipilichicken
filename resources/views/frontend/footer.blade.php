@@ -1,16 +1,30 @@
 @php
     $company = App\Models\CompanyDetails::first();
     $footerLocations = App\Models\Location::where('status', 1)->orderBy('sort_order')->take(4)->get();
+
+    // Footer logo: uploaded footer logo, else the company logo (same source as the header), else built-in SVG badge.
+    $footerLogoUrl = null;
+    if ($company?->footer_logo && file_exists(public_path('uploads/company/' . $company->footer_logo))) {
+        $footerLogoUrl = asset('uploads/company/' . $company->footer_logo);
+    } elseif ($company?->company_logo) {
+        $footerLogoUrl = file_exists(public_path('resources/frontend/img/company-logo.png'))
+            ? asset('resources/frontend/img/company-logo.png')
+            : asset('uploads/company/' . $company->company_logo);
+    }
 @endphp
 <footer class="site-footer">
     <div class="container-x">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a href="{{ route('frontend.home') }}" @spa class="logo-wrap" style="margin-bottom:16px">
-                    <span class="logo-badge" aria-hidden="true">
-                        <svg width="30" height="30" viewBox="0 0 64 64"><path d="M20 46 C15 32 24 19 40 14 C34 24 37 32 45 37 C35 40 29 44 28 51 C27 57 22 54 20 46 Z" fill="#FFC531"/><path d="M40 14 C42 8 46 5 51 5" fill="none" stroke="#7BC47F" stroke-width="4" stroke-linecap="round"/></svg>
-                    </span>
-                    <span class="logo-text"><span class="l1" style="color:var(--cream)">PILI PILI</span><span class="l2">CHICKEN</span></span>
+                <a href="{{ route('frontend.home') }}" @spa class="logo-wrap footer-logo-link" style="margin-bottom:16px">
+                    @if($footerLogoUrl)
+                        <img src="{{ $footerLogoUrl }}" alt="{{ $company->company_name ?? 'Pili Pili Chicken' }}" class="footer-logo-img" loading="lazy" decoding="async">
+                    @else
+                        <span class="logo-badge" aria-hidden="true">
+                            <svg width="30" height="30" viewBox="0 0 64 64"><path d="M20 46 C15 32 24 19 40 14 C34 24 37 32 45 37 C35 40 29 44 28 51 C27 57 22 54 20 46 Z" fill="#FFC531"/><path d="M40 14 C42 8 46 5 51 5" fill="none" stroke="#7BC47F" stroke-width="4" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="logo-text"><span class="l1" style="color:var(--cream)">PILI PILI</span><span class="l2">CHICKEN</span></span>
+                    @endif
                 </a>
                 <p>Flame-grilled peri-peri chicken, juicy burgers and wings with proper personality. Come hungry, leave happy — that's the rule here.</p>
                 <div class="social-row">
@@ -64,6 +78,7 @@
                 <a href="{{ route('frontend.terms') }}" @spa style="display:inline;padding:0">Terms &amp; Conditions</a>
             </span>
             <span class="hand">made fresh, served loud 🌶️</span>
+            <span class="footer-credit">Flame-crafted by <a href="https://mentosoftware.co.uk/" target="_blank" rel="noopener">Mento Software</a></span>
         </div>
     </div>
 </footer>
